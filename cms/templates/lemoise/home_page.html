@@ -1,0 +1,42 @@
+{% extends "lemoise/base.html" %}
+{% load wagtailcore_tags wagtailimages_tags static %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-gallery-section">
+        <div class="hero-gallery-grid">
+            <img src="{% static 'lemoise/images/footer2.png' %}" alt="Kinderkleding Le Moïse" class="hero-gallery-img">
+            <img src="{% static 'lemoise/images/footer3.png' %}" alt="Kinderkleding Le Moïse" class="hero-gallery-img">
+            <img src="{% static 'lemoise/images/footer4.png' %}" alt="Kinderkleding Le Moïse" class="hero-gallery-img">
+            <img src="{% static 'lemoise/images/footer5.png' %}" alt="Kinderkleding Le Moïse" class="hero-gallery-img">
+        </div>
+        <div class="hero-content-overlay">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    {% if page.hero_title %}{{ page.hero_title }}{% else %}Welkom bij <span class="nowrap">Le Moïse</span>{% endif %}
+                </h1>
+                {% if page.hero_subtitle %}
+                <div class="hero-text">
+                    {{ page.hero_subtitle|richtext }}
+                </div>
+                {% elif page.intro %}
+                <div class="hero-text">
+                    {{ page.intro|richtext }}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if page.body %}
+<section class="content">
+    <div class="container">
+        {% for block in page.body %}
+            {% include_block block %}
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+{% endblock %}
+

@@ -1,0 +1,125 @@
+{% extends "yot/base.html" %}
+{% load wagtailcore_tags %}
+
+{% block content %}
+{# Premium Hero Section - ruim, licht, Nordic gevoel #}
+<section class="bg-white relative overflow-hidden pt-32 pb-24 md:pt-48 md:pb-32">
+    <div class="absolute inset-0 bg-grid-pattern"></div>
+    
+    <div class="container mx-auto px-6 md:px-12 py-16 max-w-7xl relative z-10">
+        <div class="max-w-5xl mx-auto">
+            {# Y Square - blijft zoals het is, premium #}
+            <div class="mb-20 flex justify-center">
+                <div class="w-28 h-28 md:w-36 md:h-36 bg-yot-charcoal rounded-md flex items-center justify-center shadow-lg transform rotate-3 hover:rotate-0 transition-all duration-500" style="box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.15);">
+                    {% wagtail_site as current_site %}
+                    <span class="text-5xl md:text-7xl font-black text-yot-orange" style="letter-spacing: -0.05em;">
+                        {{ current_site.site_name|first|default:"Y" }}
+                    </span>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-yot-charcoal leading-[1.05] mb-12 tracking-[-0.02em]" style="letter-spacing: -0.03em; font-weight: 700;">
+                {{ page.title }}
+            </h1>
+            
+            {% if page.intro %}
+            <div class="max-w-2xl text-lg md:text-xl text-gray-600 leading-relaxed mb-16 font-normal" style="font-weight: 400; line-height: 1.75; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                {{ page.intro|richtext }}
+            </div>
+            {% endif %}
+            
+            <div class="flex flex-wrap gap-4 justify-start">
+                {% wagtail_site as current_site %}
+                {% for child_page in current_site.root_page.get_children.live %}
+                    {% if 'contact' in child_page.slug|lower %}
+                    <a href="{% pageurl child_page %}" class="btn-primary">
+                        Neem contact op
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                    {% endif %}
+                    {% if 'over' in child_page.slug|lower %}
+                    <a href="{% pageurl child_page %}" class="btn-secondary">
+                        Meer over ons
+                    </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{# Premium Features Section - Nordic, subtiel, geen dikke borders #}
+<section class="bg-nordic-gray-light py-32 md:py-40">
+    <div class="container mx-auto px-6 md:px-12 max-w-7xl">
+        <div class="max-w-3xl mx-auto text-center mb-24">
+            <h2 class="text-4xl md:text-5xl font-bold text-yot-charcoal mb-6 tracking-[-0.02em]" style="letter-spacing: -0.03em; font-weight: 700;">
+                Onze Diensten
+            </h2>
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-normal leading-relaxed" style="font-weight: 400; line-height: 1.75;">
+                Professionele dienstverlening met focus op kwaliteit en betrouwbaarheid.
+            </p>
+        </div>
+        
+        {# Nordic feature cards - subtiel, ruim, geen dikke borders #}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {# Feature 1: Geen poespas #}
+            <div class="bg-white p-10 hover:shadow-lg transition-all duration-300 group">
+                <div class="w-12 h-12 bg-yot-orange/10 rounded-sm mb-8 flex items-center justify-center group-hover:bg-yot-orange/20 transition-colors duration-300">
+                    <svg class="w-6 h-6 text-yot-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-yot-charcoal mb-4 tracking-tight" style="font-weight: 600;">
+                    Geen poespas
+                </h3>
+                <p class="text-base text-gray-600 leading-relaxed font-normal" style="font-weight: 400; line-height: 1.7;">
+                    Simpel, werkend, geen over-engineering. We leveren wat nodig is, niet wat mogelijk is.
+                </p>
+            </div>
+            
+            {# Feature 2: Eerlijk en betrouwbaar #}
+            <div class="bg-white p-10 hover:shadow-lg transition-all duration-300 group">
+                <div class="w-12 h-12 bg-yot-blue/10 rounded-sm mb-8 flex items-center justify-center group-hover:bg-yot-blue/20 transition-colors duration-300">
+                    <svg class="w-6 h-6 text-yot-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-yot-charcoal mb-4 tracking-tight" style="font-weight: 600;">
+                    Eerlijk en betrouwbaar
+                </h3>
+                <p class="text-base text-gray-600 leading-relaxed font-normal" style="font-weight: 400; line-height: 1.7;">
+                    Eerlijk staat hoog in het vaandel. Geen verborgen kosten, geen onnodige features. Gewoon wat werkt.
+                </p>
+            </div>
+            
+            {# Feature 3: Snel en betaalbaar #}
+            <div class="bg-white p-10 hover:shadow-lg transition-all duration-300 group">
+                <div class="w-12 h-12 bg-yot-orange/10 rounded-sm mb-8 flex items-center justify-center group-hover:bg-yot-orange/20 transition-colors duration-300">
+                    <svg class="w-6 h-6 text-yot-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-yot-charcoal mb-4 tracking-tight" style="font-weight: 600;">
+                    Snel en betaalbaar
+                </h3>
+                <p class="text-base text-gray-600 leading-relaxed font-normal" style="font-weight: 400; line-height: 1.7;">
+                    Zo betaalbaar mogelijk een zo effectief mogelijke oplossing. Self-hostable, geen dure cloud services.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# Main Content Section - ruim, premium #}
+{% if page.body %}
+<section class="bg-white py-24 md:py-32">
+    <div class="container mx-auto px-6 md:px-12 max-w-4xl">
+        <div class="prose prose-lg max-w-none">
+            {{ page.body|richtext }}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

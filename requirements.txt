@@ -1,0 +1,15 @@
+# Wagtail CMS - Python/Django Stack
+# Laatste stabiele versies (December 2024)
+
+# Core Django & Wagtail
+Django>=5.2,<6.0
+wagtail>=7.2,<8.0
+
+# Database
+psycopg2-binary>=2.9.9
+
+# Environment variables
+python-decouple>=3.8
+
+# Development tools
+ipython>=8.18.0

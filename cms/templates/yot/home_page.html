@@ -1,0 +1,186 @@
+{% extends "yot/base.html" %}
+{% load static wagtailcore_tags %}
+
+{% block content %}
+{# Premium Hero Section - ruim, licht, Nordic gevoel #}
+<section class="bg-white relative overflow-hidden pt-32 pb-24 md:pt-48 md:pb-32">
+    <div class="absolute inset-0 bg-grid-pattern"></div>
+    
+    <div class="container mx-auto px-6 md:px-12 py-16 max-w-7xl relative z-10">
+        <div class="max-w-5xl mx-auto">
+            {# Y Square - groen met witte Y, premium #}
+            <div class="mb-20 flex justify-center">
+                <div class="w-28 h-28 md:w-36 md:h-36 bg-yot-green rounded-md flex items-center justify-center shadow-lg transform rotate-3 hover:rotate-0 transition-all duration-500" style="box-shadow: 0 20px 40px -12px rgba(45, 134, 89, 0.25);">
+                    {% wagtail_site as current_site %}
+                    <span class="text-5xl md:text-7xl font-black text-white" style="letter-spacing: -0.05em;">
+                        {{ current_site.site_name|first|default:"Y" }}
+                    </span>
+                </div>
+            </div>
+            
+            <h1 class="text-5xl md:text-6xl lg:text-7xl font-bold text-yot-charcoal leading-[1.05] mb-4 tracking-[-0.02em]" style="letter-spacing: -0.03em; font-weight: 700;">
+                Websites voor lokale ondernemers.
+            </h1>
+            
+            {# Kleine tagline onder de grote titel #}
+            <p class="text-lg md:text-xl text-gray-500 mb-12 font-normal tracking-tight" style="font-weight: 400; letter-spacing: 0.01em;">
+                {% if page.hero_subtitle %}
+                    {{ page.hero_subtitle|safe }}
+                {% else %}
+                    Geen poespas, wel resultaat.
+                {% endif %}
+            </p>
+            
+            {% if page.intro %}
+            <div class="max-w-2xl text-lg md:text-xl text-gray-600 leading-relaxed mb-16 font-normal" style="font-weight: 400; line-height: 1.75; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;">
+                {{ page.intro|safe }}
+            </div>
+            {% endif %}
+            
+            <div class="flex flex-wrap gap-4 justify-start">
+                {% wagtail_site as current_site %}
+                {% for child_page in current_site.root_page.get_children.live %}
+                    {% if 'contact' in child_page.slug|lower %}
+                    <a href="{% pageurl child_page %}" class="btn-primary">
+                        Neem contact op
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </a>
+                    {% endif %}
+                    {% if 'over' in child_page.slug|lower %}
+                    <a href="{% pageurl child_page %}" class="btn-secondary">
+                        Meer over ons
+                    </a>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+{# Premium Features Section - met Flevopark achtergrond #}
+<section class="relative py-32 md:py-40 overflow-hidden" style="background-image: url('{% static 'cms/images/flevopark.jpg' %}'); background-size: cover; background-position: center; background-repeat: no-repeat;">
+    {# Overlay voor leesbaarheid #}
+    <div class="absolute inset-0 bg-white/85"></div>
+    <div class="container mx-auto px-6 md:px-12 max-w-7xl relative z-10">
+        <div class="max-w-3xl mx-auto text-center mb-24">
+            <h2 class="text-4xl md:text-5xl font-bold text-yot-charcoal mb-6 tracking-[-0.02em]" style="letter-spacing: -0.03em; font-weight: 700;">
+                Onze aanpak
+            </h2>
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-normal leading-relaxed" style="font-weight: 400; line-height: 1.75;">
+                Geen poespas, wel resultaat. Zo werken wij.
+            </p>
+        </div>
+        
+        {# Nordic feature cards - subtiel, ruim, geen dikke borders #}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+            {# Feature 1: Simpliciteit - groen vierkant met check icoon #}
+            <div class="bg-white rounded-md p-10 shadow-lg transition-all duration-300 group hover:shadow-xl" style="box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);">
+                <div class="w-12 h-12 bg-yot-green rounded-md mb-8 flex items-center justify-center shadow-sm transform rotate-3 group-hover:rotate-0 transition-all duration-500" style="box-shadow: 0 10px 20px -8px rgba(45, 134, 89, 0.2);">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-yot-charcoal mb-4 tracking-tight" style="font-weight: 600;">
+                    Krachtig in eenvoud
+                </h3>
+                <p class="text-base text-gray-600 leading-relaxed font-normal" style="font-weight: 400; line-height: 1.7;">
+                    We luisteren naar wat je echt nodig hebt, identificeren de kern en gaan dan samen recht op het doel af. Geen omwegen, directe impact.
+                </p>
+            </div>
+            
+            {# Feature 2: Eerlijkheid en betaalbaarheid - blauw vierkant met shield icoon #}
+            <div class="bg-white rounded-md p-10 shadow-lg transition-all duration-300 group hover:shadow-xl" style="box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);">
+                <div class="w-12 h-12 bg-yot-blue rounded-md mb-8 flex items-center justify-center shadow-sm transform -rotate-2 group-hover:rotate-0 transition-all duration-500" style="box-shadow: 0 10px 20px -8px rgba(74, 99, 141, 0.2);">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-yot-charcoal mb-4 tracking-tight" style="font-weight: 600;">
+                    Eerlijk en betaalbaar
+                </h3>
+                <p class="text-base text-gray-600 leading-relaxed font-normal" style="font-weight: 400; line-height: 1.7;">
+                    Eerlijkheid staat centraal. Geen verborgen kosten, geen onnodige features. We zeggen direct wat wel en niet kan. Zo betaalbaar mogelijk, zo effectief mogelijk.
+                </p>
+            </div>
+            
+            {# Feature 3: Benaderbaarheid - oranje vierkant met contact icoon #}
+            <div class="bg-white rounded-md p-10 shadow-lg transition-all duration-300 group hover:shadow-xl" style="box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);">
+                <div class="w-12 h-12 bg-yot-orange rounded-md mb-8 flex items-center justify-center shadow-sm transform rotate-2 group-hover:rotate-0 transition-all duration-500" style="box-shadow: 0 10px 20px -8px rgba(255, 106, 0, 0.2);">
+                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375M21 12c0 4.556-4.03 8.25-9 8.25a9.764 9.764 0 01-2.555-.337A5.972 5.972 0 015.41 20.97a5.969 5.969 0 01-.474-.065 4.48 4.48 0 000-8.741 5.969 5.969 0 01.474-.065A5.972 5.972 0 015.41 3.03a9.764 9.764 0 012.555-.337C12.97 2.75 17 6.444 17 11z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-semibold text-yot-charcoal mb-4 tracking-tight" style="font-weight: 600;">
+                    Benaderbaar en persoonlijk
+                </h3>
+                <p class="text-base text-gray-600 leading-relaxed font-normal" style="font-weight: 400; line-height: 1.7;">
+                    We zijn gewoon bereikbaar. Persoonlijk contact, geen call centers of chatbots. Je spreekt direct met ons. We draaien met je mee.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# Main Content Section - ruim, premium #}
+{% if page.body %}
+<section class="bg-nordic-gray-light py-24 md:py-32">
+    <div class="container mx-auto px-6 md:px-12 max-w-4xl">
+        <div class="prose prose-lg max-w-none">
+            {% for block in page.body %}
+                {% include_block block %}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{# Maurice & Jochem Sectie #}
+<section class="bg-white pt-24 md:pt-32 pb-16 md:pb-20">
+    <div class="container mx-auto px-6 md:px-12 max-w-7xl">
+        <div class="max-w-3xl mx-auto text-center mb-16">
+            <h2 class="text-4xl md:text-5xl font-bold text-yot-charcoal mb-6 tracking-[-0.02em]" style="letter-spacing: -0.03em; font-weight: 700;">
+                Wie zijn wij?
+            </h2>
+            <p class="text-lg md:text-xl text-gray-600 max-w-2xl mx-auto font-normal leading-relaxed" style="font-weight: 400; line-height: 1.75;">
+                Een samenwerking tussen content en techniek.<br>Amsterdam en Gooische Meren.<br>Simpel en effectief.
+            </p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+            {# Maurice #}
+            <div class="text-center">
+                <div class="mb-6 flex justify-center">
+                    <img src="{% static 'cms/images/maurice.jpg' %}" alt="Maurice Driessens" class="w-32 h-32 rounded-full object-cover shadow-lg">
+                </div>
+                <h3 class="text-2xl font-semibold text-yot-charcoal mb-3 tracking-tight" style="font-weight: 600;">
+                    Maurice Driessens
+                </h3>
+                <p class="text-sm text-gray-500 mb-4 font-normal" style="font-weight: 400;">
+                    Municatie.com - Content & Copywriting
+                </p>
+                <p class="text-base text-gray-600 leading-relaxed font-normal" style="font-weight: 400; line-height: 1.7;">
+                    Copywriter en tekstman. Ik luister naar wat je nodig hebt en vertaal dat naar een effectieve, poespasloze strategie. Heel simpel: jij jouw vak, ik het mijne, laten we samenwerken.
+                </p>
+            </div>
+            
+            {# Jochem #}
+            <div class="text-center">
+                <div class="mb-6 flex justify-center">
+                    <img src="{% static 'cms/images/jochem.jpg' %}" alt="Jochem Oosterveen" class="w-32 h-32 rounded-full object-cover shadow-lg">
+                </div>
+                <h3 class="text-2xl font-semibold text-yot-charcoal mb-3 tracking-tight" style="font-weight: 600;">
+                    Jochem Oosterveen
+                </h3>
+                <p class="text-sm text-gray-500 mb-4 font-normal" style="font-weight: 400;">
+                    yot.nl - Techniek & Ontwikkeling
+                </p>
+                <p class="text-base text-gray-600 leading-relaxed font-normal" style="font-weight: 400; line-height: 1.7;">
+                    Webontwikkelaar met 20 jaar ervaring, van HTML tot servers. Focus op snelheid, betrouwbaarheid en nuchter minimalisme. Duurzame, solide oplossingen die veilig zijn en jaren meegaan.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "default/base.html" %}
+{% load wagtailcore_tags wagtailimages_tags %}
+
+{% block content %}
+<div class="container">
+    <h1>{% if page.hero_title %}{{ page.hero_title }}{% else %}{{ page.title }}{% endif %}</h1>
+    {% if page.hero_subtitle %}
+    <div class="intro">
+        {{ page.hero_subtitle|richtext }}
+    </div>
+    {% elif page.intro %}
+    <div class="intro">
+        {{ page.intro|richtext }}
+    </div>
+    {% endif %}
+    {% if page.body %}
+    <div class="body">
+        {% for block in page.body %}
+            {% include_block block %}
+        {% endfor %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
